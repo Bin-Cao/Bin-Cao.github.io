@@ -26,6 +26,6 @@ authors:
 - Pascal Friederich#
 
 links:
-  Paper: https://advanced.onlinelibrary.wiley.com/doi/epdf/10.1002/aidi.202500044
+  Paper: https://doi.org/10.1002/aidi.202500044
 #  Code: https://github.com/Bin-Cao/TCLRmodel
 ---

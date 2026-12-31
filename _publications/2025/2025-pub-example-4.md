@@ -32,7 +32,7 @@ authors:
   -  Yu Xu Jeffrey
 
 links:
-  Paper: https://arxiv.org/pdf/2505.16379
+  Paper: https://arxiv.org/abs/2505.16379
   Code: https://github.com/ZhixunLEE/Awesome-AI-for-Materials-Generation
  
 ---

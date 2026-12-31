@@ -18,7 +18,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
-  <div class="top"><div class="wrap"><a href="index.html">← 返回文章目录</a></div></div>
+  <div class="top"><div class="wrap"><a href="index.html">返回文章目录</a></div></div>
   <header><div class="wrap"><div class="eyebrow">CHAPTER 04 · GENERATIVE MODELS</div><h1>从噪声到样本：<br>Flow Matching 与 Diffusion Model</h1><p>把它看成一套可学习的动力学：先规定粒子群如何从噪声变成数据，再让神经网络学会每一刻应往哪里走。</p></div></header>
   <main class="wrap">
     <section><h2><span class="kicker">READING MAP</span>先给出全景图</h2><p class="lead">如果只记住一句话：<strong>生成模型不是从零“创造”一张图，而是让一团容易采样的随机噪声，沿着学到的速度场，逐步变成看起来像训练数据的样本。</strong></p><div class="flow-card"><div class="state"><strong>简单分布</strong><span>容易抽样的高斯噪声</span></div><div class="arrow">→</div><div class="state"><strong>连续变形</strong><span>神经网络给出每处速度</span></div><div class="arrow">→</div><div class="state"><strong>数据分布</strong><span>图像、结构、声音等</span></div></div><ul class="toc"><li><a href="#field-trajectory-flow">1. 四个概念的关系</a></li><li><a href="#ode-basics">2. ODE 从哪里来？</a></li><li><a href="#sampling">3. 生成是什么意思？</a></li><li><a href="#forward">4. 正向加噪过程</a></li><li><a href="#conditional-marginal">5. 条件与边缘分布</a></li><li><a href="#ml-bridge">6. 为什么需要神经网络？</a></li><li><a href="#flow">7. Flow：确定的流动</a></li><li><a href="#diffusion">8. Diffusion：随机流动</a></li><li><a href="#brownian-sampling">9. 布朗运动与采样</a></li><li><a href="#path">10. 训练目标从哪里来？</a></li><li><a href="#training">11. Flow Matching 如何训练？</a></li><li><a href="#score">12. Diffusion 如何学习去噪？</a></li></ul>

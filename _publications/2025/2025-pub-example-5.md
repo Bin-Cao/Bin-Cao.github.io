@@ -31,7 +31,7 @@ authors:
 
 
 links:
-  Paper: https://onlinelibrary.wiley.com/doi/epdf/10.1002/mgea.70031
+  Paper: https://doi.org/10.1002/mgea.70031
   Code: https://github.com/Bgolearn/BgoFace
  
 ---

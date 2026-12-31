@@ -7,77 +7,47 @@
 {{ item.abstract | strip_html }}
 {{ item.keywords | join: ' ' }}
 {% endcapture %}
-<div class="d-none d-md-block">
-    <div class="row no-gutters publication-item publication-row {% unless include.hide_bottom_border %}border-bottom{% endunless %} border-gray" data-publication-entry data-publication-search="{{ publication_search_text | normalize_whitespace | escape }}">
-        <div class="publication-cover-col mb-md-0 p-md-3">
-            {%- if item.cover -%}
-            <img data-src="{{ item.cover | relative_url }}" alt="{{ item.title }}" class="lazy publication-cover rounded-sm{% if item.cover_fit == 'contain' %} publication-cover-contain{% endif %}" src="{{ '/assets/images/empty_300x200.png' | relative_url }}" width="230" height="172" loading="lazy" decoding="async">
-            {%- else -%}
-            <svg class="bubble-visual-hash lazy publication-cover rounded-sm" data-bubble-visual-hash="{{ item.id }}" viewBox="0 0 300 200"></svg>
-            {%- endif -%}
-        </div>
-        <div class="publication-content-col p-3 pl-md-0">
-            <h5 class="mt-0 mb-1 font-weight-normal publication-title"{% if item.i18n_key %} data-i18n="{{ item.i18n_key }}.title"{% endif %}>{{ item.title }}</h5>
-            <p class="mt-0 mb-0 small publication-authors">{% include widgets/author_list.html authors=item.authors %}</p>
-            <p class="mt-0 mb-0 small publication-meta">{{item.pub_pre}}<span class="publication-venue"><i>{{ item.pub }}</i></span>{{ item.pub_post }} {{ item.pub_date }} {{ item.pub_last }} <span data-semantic-scholar-id="{{ item.semantic_scholar_id }}"></span></p>
-            {% if item.keywords %}
-            <p class="mt-1 mb-0 small publication-keywords" aria-label="Keywords">
-                {% for keyword in item.keywords %}
-                <span>{{ keyword }}</span>
-                {% endfor %}
-            </p>
+<article class="publication-item publication-row {% unless include.hide_bottom_border %}border-bottom{% endunless %} border-gray" data-publication-entry data-publication-search="{{ publication_search_text | normalize_whitespace | escape }}">
+    <div class="publication-cover-col">
+        {% if item.cover %}
+        <a class="publication-cover" href="{{ item.cover | relative_url }}" target="_blank" rel="noopener" data-cover-preview>
+            <span class="sr-only" data-i18n="image.open">Enlarge image</span>
+            <span class="publication-cover-frame">
+                <img src="{{ item.cover | relative_url }}" alt="{{ item.title | strip_html | escape }}" loading="lazy" decoding="async">
+            </span>
+        </a>
+        {% else %}
+        <svg class="bubble-visual-hash lazy publication-cover" data-bubble-visual-hash="{{ item.id }}" viewBox="0 0 300 200"></svg>
+        {% endif %}
+    </div>
+    <div class="publication-content-col">
+        <h5 class="mt-0 mb-1 font-weight-normal publication-title">
+            {% if item.links.Paper %}<a href="{{ item.links.Paper | escape }}" target="_blank" rel="noopener">{% endif %}
+            <span{% if item.i18n_key %} data-i18n="{{ item.i18n_key }}.title"{% endif %}>{{ item.title }}</span>
+            {% if item.links.Paper %}</a>{% endif %}
+        </h5>
+        {% if item.authors %}
+        <p class="mt-0 mb-0 small publication-authors">{% include widgets/author_list.html authors=item.authors %}</p>
+        {% endif %}
+        <p class="mt-0 mb-0 small publication-meta">{{ item.pub_pre }}<span class="publication-venue"><i>{{ item.pub }}</i></span>{{ item.pub_post }} {{ item.pub_date }} {{ item.pub_last }} <span data-semantic-scholar-id="{{ item.semantic_scholar_id }}"></span></p>
+        {% if item.keywords %}
+        <p class="mt-1 mb-0 small publication-keywords" aria-label="Keywords">
+            {% for keyword in item.keywords %}<span>{{ keyword }}</span>{% endfor %}
+        </p>
+        {% endif %}
+        <p class="mt-0 mb-0 small text-muted publication-abstract"{% if item.i18n_key %} data-i18n-html="{{ item.i18n_key }}.abstract"{% endif %}>{{ item.abstract }}</p>
+        <button type="button" class="btn btn-link btn-sm p-0 publication-abstract-toggle" data-publication-toggle data-i18n="publication.show_more">Show more</button>
+        <p class="small pb-0 mb-0 lh-125 text-muted abstract-links publication-links">
+            {% for link in item.links %}
+            {% if link[1].url %}
+            <a target="{{ link[1].target }}" href="{{ link[1].url | relative_url | escape }}" rel="noopener">
+            {% else %}
+            <a target="_blank" href="{{ link[1] | escape }}" rel="noopener">
             {% endif %}
-            <p class="mt-0 mb-0 small text-muted publication-abstract"{% if item.i18n_key %} data-i18n-html="{{ item.i18n_key }}.abstract"{% endif %}>{{ item.abstract }}</p>
-            <button type="button" class="btn btn-link btn-sm p-0 publication-abstract-toggle" data-publication-toggle data-i18n="publication.show_more">Show more</button>
-            
-            <p class="small pb-0 mb-0 lh-125 text-muted abstract-links publication-links">
-                {% for link in item.links %}
-                {% if link[1].url %}
-                <a target="{{ link[1]['target'] }}" href="{{ link[1]['url'] }}"><span data-i18n="link.{{ link[0] | slugify }}">{{ link[0] }}</span><i class="fas fa-arrow-up-right-from-square publication-link-icon" aria-hidden="true"></i></a>
-                {% else %}
-                <a target="_blank" href="{{ link[1] }}"><span data-i18n="link.{{ link[0] | slugify }}">{{ link[0] }}</span><i class="fas fa-arrow-up-right-from-square publication-link-icon" aria-hidden="true"></i></a>
-                {% endif %}
-                {% endfor %}
-            </p>
-
-        </div>
+                {% if link[0] == 'YouTube' %}<img src="{{ '/assets/images/youtube.svg' | relative_url }}" width="18" height="18" alt="">{% endif %}
+                <span data-i18n="link.{{ link[0] | slugify }}">{{ link[0] }}</span>
+            </a>
+            {% endfor %}
+        </p>
     </div>
-</div>
-
-<div class="row no-gutters d-md-none publication-mobile-item {% unless include.hide_bottom_border %}border-bottom{% endunless %} border-gray {% if include.first %}rounded-xl-top{% endif %} {% if include.last %}rounded-xl-bottom{% endif %}" data-publication-entry data-publication-search="{{ publication_search_text | normalize_whitespace | escape }}">
-    <div class="w-100 {% if include.first %}rounded-xl-top{% endif %} {% if include.last %}rounded-xl-bottom{% endif %}">
-        <div class="d-flex align-items-start flex-column py-3 px-4">
-            {%- if item.cover -%}
-            <img data-src="{{ item.cover | relative_url }}" alt="{{ item.title }}" class="lazy publication-cover publication-cover-mobile rounded-sm mb-3{% if item.cover_fit == 'contain' %} publication-cover-contain{% endif %}" src="{{ '/assets/images/empty_300x200.png' | relative_url }}" width="300" height="180" loading="lazy" decoding="async">
-            {%- else -%}
-            <svg class="bubble-visual-hash lazy publication-cover publication-cover-mobile rounded-sm mb-3" data-bubble-visual-hash="{{ item.id }}" viewBox="0 0 300 200"></svg>
-            {%- endif -%}
-            <div class="mb-auto"></div>
-            <div>
-                <h5 class="mt-0 mb-1 font-weight-normal publication-title"{% if item.i18n_key %} data-i18n="{{ item.i18n_key }}.title"{% endif %}>{{ item.title }}</h5>
-                <p class="mt-0 mb-0 small publication-authors">{% include widgets/author_list.html authors=item.authors %}</p>
-                <p class="mt-0 mb-0 small publication-meta">{{item.pub_pre}}<span class="publication-venue"><i>{{ item.pub }}</i></span>{{ item.pub_post }} {{ item.pub_date }} {{ item.pub_last }} <span data-semantic-scholar-id="{{ item.semantic_scholar_id }}"></span></p>
-                {% if item.keywords %}
-                <p class="mt-1 mb-0 small publication-keywords" aria-label="Keywords">
-                    {% for keyword in item.keywords %}
-                    <span>{{ keyword }}</span>
-                    {% endfor %}
-                </p>
-                {% endif %}
-                <p class="mt-0 mb-0 small text-muted publication-abstract"{% if item.i18n_key %} data-i18n-html="{{ item.i18n_key }}.abstract"{% endif %}>{{ item.abstract }}</p>
-                <button type="button" class="btn btn-link btn-sm p-0 publication-abstract-toggle" data-publication-toggle data-i18n="publication.show_more">Show more</button>
-                
-                <p class="small pb-0 mb-0 lh-125 text-muted abstract-links publication-links">
-                    {% for link in item.links %}
-                    {% if link[1].url %}
-                    <a target="{{ link[1]['target'] }}" href="{{ link[1]['url'] }}"><span data-i18n="link.{{ link[0] | slugify }}">{{ link[0] }}</span><i class="fas fa-arrow-up-right-from-square publication-link-icon" aria-hidden="true"></i></a>
-                    {% else %}
-                    <a target="_blank" href="{{ link[1] }}"><span data-i18n="link.{{ link[0] | slugify }}">{{ link[0] }}</span><i class="fas fa-arrow-up-right-from-square publication-link-icon" aria-hidden="true"></i></a>
-                    {% endif %}
-                    {% endfor %}
-                </p>
-            </div>
-        </div>
-    </div>
-
-</div>
+</article>

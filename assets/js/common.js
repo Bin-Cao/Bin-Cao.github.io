@@ -1,4 +1,49 @@
 // aHR0cHM6Ly9naXRodWIuY29tL2x1b3N0MjYvYWNhZGVtaWMtaG9tZXBhZ2U=
+// Cover links still open the source image if the browser lacks native dialogs.
+(function () {
+    const dialog = document.querySelector('.image-lightbox');
+    if (!dialog || !dialog.showModal) return;
+
+    const image = dialog.querySelector('img');
+    const caption = dialog.querySelector('figcaption');
+    const original = dialog.querySelector('a');
+
+    function showImage(src, title) {
+        image.src = src;
+        image.alt = title;
+        caption.textContent = title;
+        original.href = src;
+        dialog.showModal();
+        document.documentElement.classList.add('preview-open');
+    }
+
+    document.querySelectorAll('[data-cover-preview]').forEach(function (cover) {
+        cover.setAttribute('aria-haspopup', 'dialog');
+        cover.addEventListener('click', function (event) {
+            if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+            event.preventDefault();
+            const title = cover.closest('[data-publication-entry]').querySelector('.publication-title');
+            showImage(cover.href, title.textContent.trim());
+        });
+    });
+
+    document.querySelectorAll('img.profile-portrait').forEach(function (portrait) {
+        portrait.addEventListener('dblclick', function () {
+            showImage(portrait.dataset.src || portrait.src, portrait.alt || 'Portrait');
+        });
+    });
+
+    dialog.querySelector('[data-preview-close]').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', function (event) {
+        if (event.target === dialog || event.target === image) dialog.close();
+    });
+    dialog.addEventListener('close', function () {
+        document.documentElement.classList.remove('preview-open');
+        image.removeAttribute('src');
+        original.removeAttribute('href');
+    });
+})();
+
 $(function () {
     lazyLoadOptions = {
         scrollDirection: 'vertical',
@@ -72,7 +117,6 @@ $(function () {
 
         if (!$abstract.length || $abstract[0].scrollHeight <= $abstract[0].clientHeight + 1) {
             $toggle.addClass('is-hidden');
-            return;
         }
 
         $toggle.on('click', function () {
@@ -107,67 +151,23 @@ $(function () {
                 var searchText = normalize($entry.attr('data-publication-search') + ' ' + $entry.text());
                 var isVisible = !query || searchText.indexOf(query) !== -1;
 
-                $entry.toggle(isVisible);
-                if (isVisible && !$entry.hasClass('d-md-none')) {
+                this.hidden = !isVisible;
+                if (isVisible) {
                     visibleCount += 1;
                 }
             });
 
             $scope.find('[data-publication-year-group]').each(function () {
                 var $group = $(this);
-                var hasVisiblePapers = $group.find('[data-publication-entry]:visible').length > 0;
+                var hasVisiblePapers = $group.find('[data-publication-entry]:not([hidden])').length > 0;
                 $group.toggle(hasVisiblePapers);
             });
 
             $noResults.toggle(visibleCount === 0);
-            // Filtering can bring unloaded covers into view without a user scroll.
-            $(window).trigger('scroll');
         };
 
         $noResults.hide();
         $input.on('input', filterPublications);
         filterPublications();
     });
-
-    var $publicationLightbox = $('<div class="publication-image-lightbox image-lightbox" aria-hidden="true"><img alt=""></div>');
-    $('body').append($publicationLightbox);
-
-    var closePublicationLightbox = function () {
-        $publicationLightbox.removeClass('is-visible').attr('aria-hidden', 'true');
-        $publicationLightbox.find('img').attr('src', '').attr('alt', '');
-    };
-
-    $('img.publication-cover').on('dblclick', function (event) {
-        event.preventDefault();
-
-        var $image = $(this);
-        var imageSrc = $image.attr('data-src') || $image.attr('src');
-        if (!imageSrc) {
-            return;
-        }
-
-        $publicationLightbox.find('img').attr('src', imageSrc).attr('alt', $image.attr('alt') || '');
-        $publicationLightbox.addClass('is-visible').attr('aria-hidden', 'false');
-    });
-
-    $('img.profile-portrait').on('dblclick', function (event) {
-        event.preventDefault();
-
-        var $image = $(this);
-        var imageSrc = $image.attr('data-src') || $image.attr('src');
-        if (!imageSrc) {
-            return;
-        }
-
-        $publicationLightbox.find('img').attr('src', imageSrc).attr('alt', $image.attr('alt') || 'Portrait');
-        $publicationLightbox.addClass('is-visible').attr('aria-hidden', 'false');
-    });
-
-    $publicationLightbox.on('click', closePublicationLightbox);
-
-    $(document).on('keydown', function (event) {
-        if (event.key === 'Escape') {
-            closePublicationLightbox();
-        }
-    });
-})
+});

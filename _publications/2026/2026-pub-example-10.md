@@ -28,5 +28,4 @@ authors:
   - Jun Wang#
 links:
   Paper: https://arxiv.org/abs/2609.36788
-  PDF: https://arxiv.org/pdf/2609.36788
 ---

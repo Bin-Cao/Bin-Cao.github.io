@@ -28,7 +28,7 @@ authors:
   - Zhang Tongyi#
 
 links:
-  Paper: https://openreview.net/pdf?id=mkuB677eMM
+  Paper: https://openreview.net/forum?id=mkuB677eMM
   Code: https://github.com/Bin-Cao/SimXRD
  
 ---

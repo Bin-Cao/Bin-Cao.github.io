@@ -5,11 +5,11 @@
     </div>
     <div class="career-entry-body">
         <div class="career-date">
+            <time datetime="{{ career_item.start_date }}" data-career-date>{{ career_item.start_date | append: '-01' | date: '%b %Y' }}</time>
+            <span class="career-date-separator">–</span>
             {% if career_item.current %}
             <span class="career-current" data-i18n="career.present">Present</span>
             {% else %}
-            <time datetime="{{ career_item.start_date }}" data-career-date>{{ career_item.start_date | append: '-01' | date: '%b %Y' }}</time>
-            <span class="career-date-separator">–</span>
             <time datetime="{{ career_item.end_date }}" data-career-date>{{ career_item.end_date | append: '-01' | date: '%b %Y' }}</time>
             {% endif %}
         </div>

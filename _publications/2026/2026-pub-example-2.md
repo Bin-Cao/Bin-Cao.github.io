@@ -36,7 +36,7 @@ authors:
   - Zhang Tongyi#
 
 links:
-  Paper: http://arxiv.org/abs/2601.06820
+  Paper: https://arxiv.org/abs/2601.06820
   Code: https://bgolearn.netlify.app/
  
 ---

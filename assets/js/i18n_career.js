@@ -43,7 +43,7 @@
             "section.education": "教育经历",
             "section.experience": "研究经历",
             "section.awards": "荣誉与奖励",
-            "career.present": "现在",
+            "career.present": "至今",
             "career.education.hkust.name": "香港科技大学（广州）",
             "career.education.hkust.position": "先进材料博士",
             "career.education.cityu.name": "香港城市大学",

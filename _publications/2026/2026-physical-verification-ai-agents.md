@@ -21,5 +21,4 @@ authors:
   - Tong-Yi Zhang#
 links:
   Paper: https://chemrxiv.org/doi/full/10.26434/chemrxiv.15011571/v1
-  PDF: /assets/papers/2026-physical-verification-ai-agents.pdf
 ---

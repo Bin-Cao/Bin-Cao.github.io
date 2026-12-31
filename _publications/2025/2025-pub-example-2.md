@@ -33,7 +33,7 @@ authors:
   - Zhang Tongyi#
 
 links:
-  Paper: https://onlinelibrary.wiley.com/doi/epdf/10.1002/agt2.70060
+  Paper: https://doi.org/10.1002/agt2.70060
   Code: https://github.com/Bin-Cao/ShapEV
  
 ---

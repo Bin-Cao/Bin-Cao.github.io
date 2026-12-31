@@ -1,14 +1,15 @@
-- title: "Ganjiang (干将)"
+- title: "Gan Jiang (干将)"
   i18n_key: "agent.ganjiang"
-  cover: "/assets/images/covers/ganjiang.jpg"
+  cover: "/assets/images/covers/ganjiang-figure-1.webp"
   cover_fit: contain
   pub: "Scientific Agent"
   pub_date: "Self-learning XRD analysis"
   abstract: >-
-    Ganjiang connects phase identification, mixture decomposition, and structure refinement in one scientific agent. Built on XMatcher, XQueryer, XDecomposer, and WPEM, it uses physical evidence to evaluate results and develops reusable analytical skills from validated experience. I led the development of this project.
+    I led the development of Gan Jiang, a scientific agent for powder X-ray diffraction. It identifies phases in mixtures, refines crystal structures and uses the results to decide what to measure next.
   links:
     Website: "https://ganjiang.asia/"
     Paper: "https://arxiv.org/abs/2610.07862"
+    YouTube: "https://youtu.be/_ICS4CDn7IA"
 
 - title: "BaiZe (白泽)"
   i18n_key: "agent.baize"

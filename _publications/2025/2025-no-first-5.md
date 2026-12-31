@@ -26,6 +26,6 @@ authors:
 
 
 links:
-  Paper: https://advanced.onlinelibrary.wiley.com/doi/epdf/10.1002/adma.202510303
+  Paper: https://doi.org/10.1002/adma.202510303
 #  Code: https://github.com/Bin-Cao/TCLRmodel
 ---

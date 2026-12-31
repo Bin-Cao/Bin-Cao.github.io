@@ -42,6 +42,8 @@ exclude:
   - vendor/cache/
   - vendor/gems/
   - vendor/ruby/
+  - assets/papers/
+  - "**/*.pdf"
   - 新增参考-后续删除
 
 # timezone: Asia/Shanghai

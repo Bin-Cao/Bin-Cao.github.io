@@ -1,0 +1,25 @@
+{% assign ganjiang = site.data.apps | where: "i18n_key", "agent.ganjiang" | first %}
+<section class="ganjiang-feature my-3 p-4 bg-white section-card" id="gan-jiang" aria-labelledby="ganjiang-heading">
+    <div>
+        <h2 id="ganjiang-heading">Gan Jiang <span lang="zh">干将</span></h2>
+        <p data-i18n="feature.description">Gan Jiang uses each X-ray diffraction pattern to plan the next scan. When a refinement fails, it revises its analysis code and tests the changes on new samples.</p>
+        <div class="publication-links small">
+            <a href="{{ ganjiang.links.Website }}" target="_blank" rel="noopener" data-i18n="feature.website">Explore Gan Jiang</a>
+            <a href="{{ ganjiang.links.Paper }}" target="_blank" rel="noopener" data-i18n="link.paper">Paper</a>
+        </div>
+    </div>
+    <figure class="m-0">
+        <video controls playsinline preload="none" aria-label="Gan Jiang — Beyond the Screen" poster="{{ '/assets/video/Gan-Jiang-Beyond-the-Screen.jpg' | relative_url }}">
+            <source src="{{ '/assets/video/Gan-Jiang-Beyond-the-Screen.mp4' | relative_url }}" type="video/mp4">
+            <track kind="subtitles" srclang="en" label="English" src="{{ '/assets/video/Gan-Jiang-Beyond-the-Screen.en.vtt' | relative_url }}">
+            <track kind="subtitles" srclang="zh-Hans" label="简体中文" src="{{ '/assets/video/Gan-Jiang-Beyond-the-Screen.zh-Hans.vtt' | relative_url }}">
+            <a href="{{ ganjiang.links.YouTube }}">Gan Jiang — Beyond the Screen</a>
+        </video>
+        <figcaption class="small">
+            <span>Beyond the Screen · 2:00</span>
+            <a href="{{ ganjiang.links.YouTube }}" target="_blank" rel="noopener">
+                <img src="{{ '/assets/images/youtube.svg' | relative_url }}" width="24" height="24" alt="">YouTube
+            </a>
+        </figcaption>
+    </figure>
+</section>
